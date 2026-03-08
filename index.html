@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이상미 | 자기소개</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f0ebe3;
+      font-family: 'Noto Sans KR', sans-serif;
+      color: #3a3028;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 800px;
+      background: #faf7f2;
+      box-shadow: 0 8px 48px rgba(90, 70, 50, 0.12);
+    }
+
+    /* ── Header ── */
+    .header {
+      background: #c8b49a;
+      padding: 56px 60px 48px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .header-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: #faf7f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      flex-shrink: 0;
+    }
+
+    .header-text h1 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #faf7f2;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .header-text .subtitle {
+      font-size: 0.9rem;
+      color: #f0ebe3;
+      letter-spacing: 0.12em;
+      font-weight: 300;
+    }
+
+    /* ── Body ── */
+    .body {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      background: #e8dfd4;
+      padding: 48px 28px;
+    }
+
+    .sidebar-section {
+      margin-bottom: 40px;
+    }
+
+    .sidebar-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .sidebar-label {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9a7e65;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #c8b49a;
+    }
+
+    .sidebar-item {
+      font-size: 0.85rem;
+      color: #5a4838;
+      line-height: 1.8;
+      font-weight: 400;
+    }
+
+    .sidebar-item strong {
+      display: block;
+      font-size: 0.78rem;
+      color: #9a7e65;
+      font-weight: 500;
+      margin-top: 10px;
+      margin-bottom: 2px;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      background: #c8b49a;
+      color: #faf7f2;
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin: 3px 3px 0 0;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Main ── */
+    .main {
+      padding: 48px 44px;
+    }
+
+    .section {
+      margin-bottom: 44px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9a7e65;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #d4c4b0;
+    }
+
+    .section-text {
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: #5a4838;
+      font-weight: 300;
+    }
+
+    .entry {
+      margin-bottom: 24px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #3a3028;
+      margin-bottom: 4px;
+    }
+
+    .entry-meta {
+      font-size: 0.78rem;
+      color: #9a7e65;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .entry-desc {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: #6a5848;
+      font-weight: 300;
+    }
+
+    .goal-box {
+      background: #e8dfd4;
+      border-left: 3px solid #c8b49a;
+      padding: 20px 24px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .goal-box p {
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: #5a4838;
+      font-weight: 300;
+    }
+
+    .goal-box .highlight {
+      font-family: 'Noto Serif KR', serif;
+      font-weight: 600;
+      color: #9a7e65;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      background: #c8b49a;
+      padding: 16px 60px;
+      text-align: right;
+      font-size: 0.72rem;
+      color: #faf7f2;
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 640px) {
+      .header { flex-direction: column; text-align: center; padding: 40px 28px 36px; }
+      .body { grid-template-columns: 1fr; }
+      .sidebar { padding: 36px 28px; }
+      .main { padding: 36px 28px; }
+      .footer { padding: 16px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-avatar">😊</div>
+    <div class="header-text">
+      <h1>이 상 미</h1>
+      <div class="subtitle">공유오피스 운영자 &nbsp;·&nbsp; AI 마케팅 빌더</div>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="body">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Contact</div>
+        <div class="sidebar-item">
+          <strong>이메일</strong>
+          sangmi@example.com
+          <strong>위치</strong>
+          대한민국
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Skills</div>
+        <div>
+          <span class="skill-tag">공간 기획</span>
+          <span class="skill-tag">운영 관리</span>
+          <span class="skill-tag">고객 응대</span>
+          <span class="skill-tag">마케팅</span>
+          <span class="skill-tag">AI 도구</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">관심 분야</div>
+        <div class="sidebar-item">
+          AI 마케팅 자동화<br>
+          콘텐츠 생성<br>
+          소규모 창업 지원
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+      <div class="section">
+        <div class="section-title">About</div>
+        <p class="section-text">
+          안녕하세요. 저는 사람들이 더 좋은 환경에서 일할 수 있도록
+          공유오피스를 운영하고 있습니다. 공간을 만드는 일을 하면서,
+          더 많은 사람에게 닿을 수 있는 방법을 고민하다
+          AI의 가능성에 눈을 뜨게 되었습니다.
+        </p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Experience</div>
+        <div class="entry">
+          <div class="entry-title">공유오피스 운영</div>
+          <div class="entry-meta">현재 진행 중</div>
+          <div class="entry-desc">
+            프리랜서, 스타트업, 소호 사업자들이 편안하게 일할 수 있는
+            공간을 기획하고 운영합니다. 입주 멤버 관리, 공간 마케팅,
+            커뮤니티 운영 전반을 담당하고 있습니다.
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">AI Goal</div>
+        <div class="goal-box">
+          <p>
+            AI를 활용한 <span class="highlight">마케팅 도구</span>를 직접 만들고 싶습니다.<br>
+            콘텐츠 자동화, 고객 분석, 광고 카피 생성 등<br>
+            소규모 사업자도 쉽게 쓸 수 있는 마케팅 솔루션을 목표로
+            하고 있습니다.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">© 2026 &nbsp;이상미 &nbsp;·&nbsp; Made with AI</div>
+
+</div>
+
+</body>
+</html>
